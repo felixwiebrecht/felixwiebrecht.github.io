@@ -2,7 +2,7 @@
 
 Felix Wiebrecht, Department of Politics, University of Liverpool
 
-*Contemporary Southeast Asia* (forthcoming). Accepted manuscript.
+*Contemporary Southeast Asia* (2026). Accepted manuscript.
 
 ## Abstract
 
