@@ -21,6 +21,9 @@ permalink: /teaching/
   <li>
     <span class="course-code">POLI243 — Authoritarian Politics</span><br>
     <span class="course-institution">University of Liverpool &mdash; Undergraduate</span>
+    <div class="paper-links" style="margin-top:0.4rem">
+      <a href="https://drive.google.com/file/d/1IrkC138mfsbTsc59ms4IomuJ77UuFkU6/view?usp=sharing" class="paper-link" target="_blank">Syllabus</a>
+    </div>
   </li>
   <li>
     <span class="course-code">POLI551 — Public Administration and Policy: Research Skills and Methods</span><br>
