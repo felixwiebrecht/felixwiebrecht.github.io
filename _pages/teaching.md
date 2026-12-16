@@ -29,7 +29,7 @@ permalink: /teaching/
     <span class="course-code">POLI551 — Public Administration and Policy: Research Skills and Methods</span><br>
     <span class="course-institution">University of Liverpool &mdash; Master's</span>
     <div class="paper-links" style="margin-top:0.4rem">
-      <a href="https://drive.google.com/file/d/1M1UNgQPGCvb6935M0bg96UUlmiykf_Nw/view" class="paper-link" target="_blank">Syllabus</a>
+      <a href="https://drive.google.com/file/d/18PAGRxInzP2EFCBr9FHFCnqfbQRfjknk/view?usp=sharing" class="paper-link" target="_blank">Syllabus</a>
     </div>
   </li>
 </ul>
