@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Home
+tkey: ""
 ---
 <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 

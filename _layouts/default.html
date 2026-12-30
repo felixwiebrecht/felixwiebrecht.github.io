@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
+{% comment %}Menu labels and languages are in _data/languages.yml. Translated pages set lang and tkey (the address after the language prefix).{% endcomment %}{% assign code = page.lang | default: "en" %}{% assign t = site.data.languages | where: "code", code | first %}<!DOCTYPE html>
+<html lang="{{ code }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,8 @@
   {% if page.asset_viewer %}<link rel="stylesheet" href="{{ '/assets/css/asset-viewer.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
   {% seo %}
   {% feed_meta %}
+  {% if page.tkey %}{% for x in site.data.languages %}<link rel="alternate" hreflang="{{ x.code }}" href="{{ x.prefix | append: page.tkey | absolute_url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ '/' | append: page.tkey | absolute_url }}">{% endif %}
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H604DMLEHY"></script>
   <script>
@@ -23,18 +25,25 @@
 <body>
   <nav class="site-nav">
     <div class="nav-container">
-      <a class="site-title" href="{{ '/' | relative_url }}">Felix Wiebrecht</a>
+      <a class="site-title" href="{{ t.prefix | relative_url }}">Felix Wiebrecht</a>
       <ul class="nav-links">
-        <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Home</a></li>
-        <li><a href="{{ '/research/' | relative_url }}" {% if page.url contains '/research/' %}class="active"{% endif %}>Research</a></li>
+        <li><a href="{{ t.prefix | relative_url }}" {% if page.url == t.prefix %}class="active"{% endif %}>{{ t.home }}</a></li>
+        <li><a href="{{ '/research/' | relative_url }}" {% if page.url contains '/research/' %}class="active"{% endif %}>{{ t.research }}</a></li>
         {% comment %}PEAR link appears only once the PEAR page (pear-dashboard/, not yet published) is part of the site{% endcomment %}
         {% assign pear_page = site.pages | where: "url", "/pear/" | first %}
         {% if pear_page %}<li><a href="{{ '/pear/' | relative_url }}" {% if page.url == '/pear/' %}class="active"{% endif %}>PEAR</a></li>{% endif %}
-        <li><a href="{{ '/consulting/' | relative_url }}" {% if page.url contains '/consulting/' %}class="active"{% endif %}>Consulting</a></li>
-        <li><a href="{{ '/data/' | relative_url }}" {% if page.url contains '/data/' %}class="active"{% endif %}>Data</a></li>
+        <li><a href="{{ t.prefix | append: 'consulting/' | relative_url }}" {% if page.url contains '/consulting/' %}class="active"{% endif %}>{{ t.consulting }}</a></li>
+        <li><a href="{{ '/data/' | relative_url }}" {% if page.url contains '/data/' %}class="active"{% endif %}>{{ t.data }}</a></li>
         <li><a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog/' %}class="active"{% endif %}>Blog</a></li>
-        <li><a href="{{ '/teaching/' | relative_url }}" {% if page.url contains '/teaching/' %}class="active"{% endif %}>Teaching</a></li>
+        <li><a href="{{ '/teaching/' | relative_url }}" {% if page.url contains '/teaching/' %}class="active"{% endif %}>{{ t.teaching }}</a></li>
         <li><a href="{{ '/CV.pdf' | relative_url }}" target="_blank">CV</a></li>
+        <li><details class="lang-menu">
+          <summary aria-label="{{ t.menu }}">{{ code | upcase }}</summary>
+          <ul>
+            {% for x in site.data.languages %}<li><a href="{{ x.prefix | append: page.tkey | relative_url }}" lang="{{ x.code }}" hreflang="{{ x.code }}"{% if x.code == code %} aria-current="true"{% endif %}>{{ x.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </details></li>
       </ul>
     </div>
   </nav>
@@ -44,7 +53,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Felix Wiebrecht &mdash; Political Scientist, University of Liverpool &mdash; <a href="mailto:felix.wiebrecht@liverpool.ac.uk">felix.wiebrecht@liverpool.ac.uk</a></p>
+    <p>Felix Wiebrecht &mdash; {{ t.role }}, University of Liverpool &mdash; <a href="mailto:felix.wiebrecht@liverpool.ac.uk">felix.wiebrecht@liverpool.ac.uk</a></p>
   </footer>
 
   <script src="{{ '/assets/js/abstracts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

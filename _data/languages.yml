@@ -1,0 +1,5 @@
+# Languages of the site. Home and Consulting exist in every language (folders de/, es/, fr/), all other pages only in English.
+- {code: en, prefix: "/", name: English, home: Home, research: Research, consulting: Consulting, data: Data, teaching: Teaching, role: Political Scientist, menu: Language}
+- {code: de, prefix: "/de/", name: Deutsch, home: Startseite, research: Forschung, consulting: Beratung, data: Daten, teaching: Lehre, role: Politikwissenschaftler, menu: Sprache}
+- {code: es, prefix: "/es/", name: Español, home: Inicio, research: Investigación, consulting: Consultoría, data: Datos, teaching: Docencia, role: Politólogo, menu: Idioma}
+- {code: fr, prefix: "/fr/", name: Français, home: Accueil, research: Recherche, consulting: Conseil, data: Données, teaching: Enseignement, role: Politologue, menu: Langue}

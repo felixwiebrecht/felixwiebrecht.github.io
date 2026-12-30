@@ -2,6 +2,7 @@
 layout: default
 title: Consulting
 permalink: /consulting/
+tkey: consulting/
 ---
 <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
