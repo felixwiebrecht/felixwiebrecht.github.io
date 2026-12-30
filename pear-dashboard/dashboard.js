@@ -112,6 +112,12 @@
     var v = VAR_BY_KEY[S.varKey];
     return v.unit === "%" ? v.label + " (%)" : v.unit === "pp" ? v.label + " (pp)" : v.label + " (" + v.unit + ")";
   }
+  // a term without an end year (Yemen 2003) is still in office
+  function endLabel(r) { return isNum(r.legislature_end) ? String(r.legislature_end) : "present"; }
+  // Yugoslavia is drawn with the borders of Serbia; these states have no borders on the map
+  var MAP_ISO = { YUG: "SRB" };
+  var NOT_DRAWN = ["DDR", "RVN", "YMD", "SML"];
+  function mapIso(r) { return MAP_ISO[r.iso] || r.iso; }
   function termsOf(country) {
     return S.rows.filter(function (r) { return r.country === country; })
       .sort(function (a, b) { return a.legislature_start - b.legislature_start; });
@@ -454,9 +460,9 @@
     var c = currentCol(), v = VAR_BY_KEY[S.varKey];
     var inForce = {};
     S.rows.forEach(function (r) {
-      if (r.legislature_start <= S.year && r.legislature_end >= S.year && r.iso !== "DDR") {
-        var cur = inForce[r.iso];
-        if (!cur || r.legislature_start > cur.legislature_start) inForce[r.iso] = r;
+      if (r.legislature_start <= S.year && (!isNum(r.legislature_end) || r.legislature_end >= S.year) && NOT_DRAWN.indexOf(r.iso) < 0) {
+        var cur = inForce[mapIso(r)];
+        if (!cur || r.legislature_start >= cur.legislature_start) inForce[mapIso(r)] = r;
       }
     });
     var have = [], miss = [];
@@ -472,11 +478,11 @@
     var hover = function (r) {
       var cov = v.cov ? "<br>Coverage (" + v.cov.replace("coverage_", "") + "): " + fmt(r[v.cov], "%") : "";
       return "<b>" + fmt(r[c], v.unit) + "</b>" + (v.unit !== "%" && v.unit !== "pp" ? " " + v.unit : "") +
-        "<br>" + r.country + " · term " + r.legislature_start + "–" + r.legislature_end + cov;
+        "<br>" + r.country + " · term " + r.legislature_start + "–" + endLabel(r) + cov;
     };
     var traces = [{
       type: "choropleth", locationmode: "ISO-3",
-      locations: have.map(function (r) { return r.iso; }),
+      locations: have.map(mapIso),
       z: have.map(function (r) { return r[c]; }),
       text: have.map(hover), hovertemplate: "%{text}<extra></extra>",
       zmin: v.diverging ? -Math.max(Math.abs(zr[0]), Math.abs(zr[1])) : zr[0],
@@ -487,13 +493,13 @@
         thickness: 10, len: 0.6, outlinewidth: 0, tickfont: { color: MUTED, size: 11 } }
     }, {
       type: "choropleth", locationmode: "ISO-3",
-      locations: miss.map(function (r) { return r.iso; }),
+      locations: miss.map(mapIso),
       z: miss.map(function () { return 1; }),
       text: miss.map(function (r) {
         var why = covFilter.length && isNum(r[c]) ? covFilter.map(function (k) {
           var n = k.replace("coverage_", ""); return n.charAt(0).toUpperCase() + n.slice(1) + " coverage " + fmt(r[k], "%");
         }).join(", ") + " (needs 95\u2013105%)" : "No data";
-        return "<b>" + why + "</b><br>" + r.country + " \u00b7 term " + r.legislature_start + "\u2013" + r.legislature_end;
+        return "<b>" + why + "</b><br>" + r.country + " \u00b7 term " + r.legislature_start + "\u2013" + endLabel(r);
       }),
       hovertemplate: "%{text}<extra></extra>",
       colorscale: [[0, "#c8c8c8"], [1, "#c8c8c8"]], showscale: false,
@@ -566,7 +572,7 @@
         y: rows.map(function (r) { return shown(r) ? r[c] : null; }),
         text: rows.map(function (r) {
           var cov = rules.length ? "<br>" + covText(r, rules) : "";
-          return "<b>" + fmt(r[c], v.unit) + "</b><br>" + t.name + " \u00b7 term " + r.legislature_start + "\u2013" + r.legislature_end + cov;
+          return "<b>" + fmt(r[c], v.unit) + "</b><br>" + t.name + " \u00b7 term " + r.legislature_start + "\u2013" + endLabel(r) + cov;
         }),
         hovertemplate: "%{text}<extra></extra>",
         line: { color: color, width: 2 },
@@ -623,8 +629,8 @@
     var last = rows[rows.length - 1];
     // coverage rules (same as map and trends): a value counts only with 95-105% coverage
     var passes = function (r, key) { return isNum(r[key]) && covPass(r, covRules(key)); };
-    var lastTerm = last.legislature_start + "\u2013" + last.legislature_end;
-    tiles.appendChild(tile("Legislative terms in PEAR", String(rows.length), "first term " + rows[0].legislature_start + "\u2013" + rows[0].legislature_end + ", latest " + lastTerm));
+    var lastTerm = last.legislature_start + "\u2013" + endLabel(last);
+    tiles.appendChild(tile("Legislative terms in PEAR", String(rows.length), "first term " + rows[0].legislature_start + "\u2013" + endLabel(rows[0]) + ", latest " + lastTerm));
     tiles.appendChild(tile("MPs identified, " + lastTerm + " term", fmt(last.no, "MPs"), "of " + fmt(last.leg_seats, "seats") + " seats"));
     tiles.appendChild(tile("Women MPs, " + lastTerm + " term", passes(last, "women_share") ? fmt(last.women_share, "%") : "\u2013",
       "gender coverage " + fmt(last.coverage_gender, "%") + (passes(last, "women_share") || !isNum(last.women_share) ? "" : " (needs 95\u2013105%)")));
@@ -658,7 +664,7 @@
         y: rows.map(function (r) { return passes(r, pc.key) ? r[pc.key] : null; }),
         text: rows.map(function (r) {
           var rules = covRules(pc.key);
-          return "<b>" + fmt(r[pc.key], pc.unit) + "</b><br>term " + r.legislature_start + "\u2013" + r.legislature_end + (rules.length ? "<br>" + covText(r, rules) : "");
+          return "<b>" + fmt(r[pc.key], pc.unit) + "</b><br>term " + r.legislature_start + "\u2013" + endLabel(r) + (rules.length ? "<br>" + covText(r, rules) : "");
         }),
         hovertemplate: "%{text}<extra></extra>",
         line: { color: SERIES[0], width: 2 }, marker: { color: SERIES[0], size: 8, line: { color: "#fff", width: 2 } },
@@ -696,7 +702,7 @@
       cols.forEach(function (cdef) {
         var val = r[cdef[0]], num = cdef[2] !== null;
         var hidden = hide ? hide(r, cdef[0]) : null;
-        var txt = hidden ? "\u2013" : (num ? fmt(val, cdef[2]) : String(val));
+        var txt = hidden ? "\u2013" : (num ? fmt(val, cdef[2]) : cdef[0] === "legislature_end" ? endLabel(r) : String(val));
         var td = el("td", { class: (num ? "pd-num" : "") + (num && (!isNum(val) || hidden) ? " pd-na" : "") });
         if (num && (hidden || !isNum(val))) {
           // explain every dash with an instant tooltip (hover, keyboard focus or tap)
