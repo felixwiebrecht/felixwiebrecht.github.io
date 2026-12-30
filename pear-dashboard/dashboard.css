@@ -208,6 +208,9 @@
 .pd-control label, .pd-label {
   text-transform: none; letter-spacing: 0; font-size: 0.9rem; font-style: italic; color: var(--ink-2);
 }
+/* All control labels (Variable, Group, Year, Add a country, Country) are upright */
+.pd-control label, .pd-label { font-style: normal; }
+.pd-year strong { font-weight: normal; }
 
 /* 4. Header: plainer, like an article page */
 .pd-header h1 { font-weight: normal; border-bottom: 1px solid #ddd; padding-bottom: 0.4rem; }
