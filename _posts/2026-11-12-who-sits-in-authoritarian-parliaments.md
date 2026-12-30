@@ -1,7 +1,7 @@
 ---
 title: "Who Sits in Authoritarian Parliaments? Introducing PEAR"
 date: 2026-11-12
-description: "PEAR is a new dataset on more than 230,000 MPs in 133 authoritarian regimes since 1945. A free interactive Data Explorer lets anyone explore it."
+description: "PEAR is a new dataset on more than 275,000 MPs in 149 countries since 1945. A free interactive Data Explorer lets anyone explore it."
 image: /assets/images/blog/pear-map.png
 ---
 
