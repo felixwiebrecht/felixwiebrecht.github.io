@@ -22,7 +22,7 @@
   var SEQ = [[0, "#cde2fb"], [0.17, "#9ec5f4"], [0.33, "#6da7ec"], [0.5, "#3987e5"], [0.67, "#256abf"], [0.83, "#184f95"], [1, "#0d366b"]];
   var DIV = [[0, "#b8323a"], [0.25, "#e98a86"], [0.5, "#efefef"], [0.75, "#86b6ef"], [1, "#1c5cab"]];
   var INK = "#222222", INK2 = "#444444", MUTED = "#777777", GRID = "#e6e6e6", AXIS = "#bbbbbb";
-  var FONT = '"Source Serif 4", Georgia, serif';
+  var FONT = '"Source Sans 3", "Helvetica Neue", Arial, sans-serif';
 
   // ---- Variables ----------------------------------------------------------
   // groups: which of all/rp/rs/op exist; cov: coverage column shown alongside

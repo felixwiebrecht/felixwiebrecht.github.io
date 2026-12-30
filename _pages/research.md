@@ -4,7 +4,11 @@ title: Research
 permalink: /research/
 ---
 
-<p>I study political institutions and public policy primarily in authoritarian regimes. My research examines how these institutions shape elite behavior and policymaking processes, influence policy outcomes, and develop and change over time.</p>
+<p style="margin-bottom:1rem;">I study political institutions and public policy primarily in authoritarian regimes. My research examines how these institutions shape elite behavior and policymaking processes, influence policy outcomes, and develop and change over time.</p>
+
+<p style="margin-bottom:1rem;"> My research is located at the intersection of public policy, public administration, and comparative politics. Broadly, it explores how political institutions and actors shape policymaking processes and outcomes, particularly in non-democratic contexts. I also research the reverse mechanism of how policies and governance characteristics affect political dynamics. I study these questions with a regional focus on China and Southeast Asia as well as cross-nationally. My research employs multiple methods, including causal inference, panel regressions, text-as-data, and elite surveys. </p>
+
+<p style="margin-bottom:1rem;">My research has received support from the Research Grants Council of Hong Kong, the British Academy, the American Political Science Association, the Political Studies Association, and the Institute for Humane Studies.</p>
 
 <h2 class="section-title">Published Articles</h2>
 

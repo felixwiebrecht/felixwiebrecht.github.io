@@ -1,0 +1,65 @@
+/* Home page */
+.hero { display: grid; grid-template-columns: 1fr 260px; gap: 3rem; align-items: center; padding: 1rem 0 2.5rem; }
+.hero-role { color: #555; margin-bottom: 0.6rem; }
+.hero h1 { font-size: 2.5rem; line-height: 1.2; font-weight: 600; margin-bottom: 1rem; text-wrap: balance; }
+.hero-lede { font-size: 1.1rem; color: #333; margin-bottom: 1.5rem; }
+.hero-photo { width: 100%; border-radius: 4px; display: block; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.hbtn { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-weight: 600; padding: 0.55rem 1.1rem; border: 1px solid #2a5db0; border-radius: 3px; color: #2a5db0; }
+.hbtn:hover { background: #eef3fb; text-decoration: none; }
+.hbtn-main { background: #2a5db0; color: #fff; }
+.hbtn-main:hover { background: #1f4a90; }
+.proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; padding: 1.1rem 0; margin-bottom: 3rem; }
+.proof dt { font-weight: 600; }
+.proof dd { color: #555; font-size: 0.92rem; line-height: 1.5; }
+.feature, .about, .writing, .questions, .methods { margin-bottom: 3rem; }
+.feature h2, .about h2, .writing h2, .questions h2, .methods h2, .home-h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.7rem; }
+.feature img { width: 100%; display: block; margin: 1rem 0 0.4rem; }
+.feature-cap { font-size: 0.9rem; color: #555; }
+.about p { margin-bottom: 1rem; }
+.about-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+.writing ul, .questions ul { list-style: none; }
+.writing li, .questions li { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.55rem 0; border-bottom: 1px solid #eee; }
+.writing li span, .questions li span { color: #666; font-size: 0.92rem; text-align: right; }
+.method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 3rem; }
+.method-grid h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.15rem; }
+.method-grid p { color: #444; font-size: 0.97rem; line-height: 1.6; }
+.feature-split { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; align-items: center; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; padding: 1.8rem 0; }
+.feature-split p { margin-bottom: 0.7rem; }
+.feature-split img { margin: 0; }
+@media (max-width: 700px) {
+  .method-grid, .feature-split { grid-template-columns: 1fr; gap: 1.2rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-photo { max-width: 200px; order: -1; }
+  .proof { grid-template-columns: 1fr; gap: 0.9rem; }
+  .writing li, .questions li { flex-direction: column; gap: 0; }
+  .writing li span, .questions li span { text-align: left; }
+}
+.feature-main { border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; padding: 1.8rem 0; }
+.offer, .questions { margin-bottom: 3rem; }
+.offer h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.9rem; }
+.offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.offer-grid a { display: block; border: 1px solid #d5d9e0; border-radius: 4px; padding: 1.1rem 1.3rem; color: #222; }
+.offer-grid a:hover { border-color: #2a5db0; text-decoration: none; }
+.offer-grid h3 { font-size: 1.1rem; font-weight: 600; color: #2a5db0; margin-bottom: 0.2rem; }
+.offer-grid p { color: #444; font-size: 0.97rem; line-height: 1.6; }
+.offer-more { margin-top: 0.9rem; }
+.questions p { margin-bottom: 0.6rem; }
+.svc { padding: 1.3rem 0; border-bottom: 1px solid #ddd; display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; scroll-margin-top: 5rem; }
+.svc:first-of-type { padding-top: 0; }
+.svc h3 { font-size: 1.15rem; line-height: 1.35; }
+.svc .svc-q { color: #555; font-size: 0.97rem; }
+.svc ul { margin: 0.4rem 0 0 1.1rem; }
+@media (max-width: 700px) { .offer-grid, .svc { grid-template-columns: 1fr; gap: 0.7rem; } }
+.advice { margin-bottom: 3rem; }
+.advice h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.7rem; }
+.advice p { margin-bottom: 1rem; }
+/* Slightly smaller photo and headings; services as heading + paragraph */
+.hero { grid-template-columns: 1fr 220px; }
+.hero h1 { font-size: 2rem; }
+.hero-photo { border-radius: 0; }
+.feature h2, .about h2, .writing h2, .questions h2, .advice h2, .home-h2 { font-size: 1.3rem; }
+.svc { display: block; padding: 1.1rem 0; }
+.svc h3 { font-size: 1.08rem; margin-bottom: 0.2rem; }
+@media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .hero h1 { font-size: 1.8rem; } }

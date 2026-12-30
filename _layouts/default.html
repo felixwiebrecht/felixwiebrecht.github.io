@@ -30,10 +30,10 @@
         {% comment %}PEAR link appears only once the PEAR page (pear-dashboard/, not yet published) is part of the site{% endcomment %}
         {% assign pear_page = site.pages | where: "url", "/pear/" | first %}
         {% if pear_page %}<li><a href="{{ '/pear/' | relative_url }}" {% if page.url == '/pear/' %}class="active"{% endif %}>PEAR</a></li>{% endif %}
+        <li><a href="{{ '/consulting/' | relative_url }}" {% if page.url contains '/consulting/' %}class="active"{% endif %}>Consulting</a></li>
         <li><a href="{{ '/data/' | relative_url }}" {% if page.url contains '/data/' %}class="active"{% endif %}>Data</a></li>
         <li><a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog/' %}class="active"{% endif %}>Blog</a></li>
         <li><a href="{{ '/teaching/' | relative_url }}" {% if page.url contains '/teaching/' %}class="active"{% endif %}>Teaching</a></li>
-        <li><a href="{{ '/consulting/' | relative_url }}" {% if page.url contains '/consulting/' %}class="active"{% endif %}>Consulting</a></li>
         <li><a href="{{ '/CV.pdf' | relative_url }}" target="_blank">CV</a></li>
       </ul>
     </div>
@@ -44,7 +44,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Felix Wiebrecht &mdash; Lecturer in Politics, University of Liverpool &mdash; <a href="mailto:felix.wiebrecht@liverpool.ac.uk">felix.wiebrecht@liverpool.ac.uk</a></p>
+    <p>Felix Wiebrecht &mdash; Political Scientist, University of Liverpool &mdash; <a href="mailto:felix.wiebrecht@liverpool.ac.uk">felix.wiebrecht@liverpool.ac.uk</a></p>
   </footer>
 
   <script src="{{ '/assets/js/abstracts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

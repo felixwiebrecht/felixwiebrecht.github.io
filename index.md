@@ -2,42 +2,74 @@
 layout: default
 title: Home
 ---
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
-<div class="home-grid">
-  <div class="home-sidebar">
-    <img src="/assets/images/profile.jpg" alt="Felix Wiebrecht" class="profile-photo">
-    <h1 class="sidebar-name">Felix Wiebrecht</h1>
-    <p class="sidebar-title">Lecturer (Assistant Professor) in Politics</p>
-    <p class="sidebar-inst">University of Liverpool</p>
-
-    <ul class="sidebar-links">
-      <li><span class="link-label">&#128205;</span> London, UK</li>
-      <li><span class="link-label">&#9993;</span> <a href="mailto:felix.wiebrecht@liverpool.ac.uk">felix.wiebrecht@liverpool.ac.uk</a></li>
-      <li><span class="link-label">&#127760;</span> <a href="/CV.pdf" target="_blank">CV</a></li>
-      <li><span class="link-label">&#128218;</span> <a href="https://scholar.google.com/citations?user=-fER2twAAAAJ&hl=en&oi=ao" target="_blank">Google Scholar</a></li>
-      <li><span class="link-label">in</span> <a href="https://www.linkedin.com/in/felixwiebrecht" target="_blank">LinkedIn</a></li>
-      <li><span class="link-label">&#120143;</span> <a href="https://twitter.com/felixwiebrecht" target="_blank">Twitter / X</a></li>
-      <li><span class="link-label">🦋</span> <a href="https://bsky.app/profile/felixwiebrecht.bsky.social" target="_blank">Bluesky</a></li>
-      <li><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" style="width:16px;vertical-align:middle;margin-right:0.3rem"> <a href="https://orcid.org/0000-0002-9159-5024" target="_blank">ORCID</a></li>
-    </ul>
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-role">Political scientist, University of Liverpool</p>
+    <h1>I use data to make sense of politics.</h1>
+    <p class="hero-lede">I build datasets, design measures and analyse evidence on parliaments, elections, political elites, democracy and public policy. I am the creator of <a href="/pear/">PEAR</a>, a global dataset on more than 275,000 members of parliament.</p>
+    <div class="hero-actions">
+      <a class="hbtn hbtn-main" href="/pear/">Explore PEAR</a>
+      <a class="hbtn" href="/consulting/">Work with me</a>
+    </div>
   </div>
+  <img class="hero-photo" src="/assets/images/profile.jpg" alt="Felix Wiebrecht">
+</section>
 
-  <div class="home-bio">
-    <p>I am a Lecturer (Assistant Professor) in Politics at the University of Liverpool.</p>
-    
-    <p> My research is located at the intersection of public policy, public administration, and comparative politics. Broadly, it explores how political institutions and actors shape policymaking processes and outcomes, particularly in non-democratic contexts. I also research the reverse mechanism of how policies and governance characteristics affect political dynamics. I study these questions with a regional focus on China and Southeast Asia as well as cross-nationally. My research employs multiple methods, including causal inference, panel regressions, text-as-data, and elite surveys. </p>
+<section class="feature feature-main">
+  <h2>PEAR, my dataset on parliamentary elites</h2>
+  <p>PEAR stands for Parliamentary Elites in Authoritarian Regimes. It covers 1,150 parliaments in 149 countries since 1945 and shows how old their members are, how many are women, which parties they belong to, and how many keep their seats.</p>
+  <a href="/pear/"><img src="/assets/images/pear-map-home.png" alt="World map from the PEAR Data Explorer showing the share of women MPs by country in 2025"></a>
+  <p class="feature-cap">Share of women MPs, 2025. <a href="/pear/">Open the PEAR Data Explorer</a></p>
+</section>
 
-    <p>My work has been published and is forthcoming in the <em>British Journal of Political Science</em>, <em>The China Quarterly</em>, <em>Journal of Peace Research</em>, <em>Democratization</em>, <em>Political Research Quarterly</em>, <em>Public Management Review</em>, <em>Journal of Development Studies</em>, <em>Policy &amp; Politics</em>, and <em>Journal of East Asian Studies</em>, among others. For more information, see my <a href="/research">Research page</a>.</p>
+<section class="questions">
+  <h2>Questions from my academic research</h2>
+  <p>I build datasets, design indicators, run surveys, and analyse statistics and text. These are some of the questions I have studied.</p>
+  <ul>
+    <li><a href="/publications/impact-of-democracy-development/paper.pdf" target="_blank">Does democracy improve people's lives?</a><span>Review of the scientific evidence since 2010</span></li>
+    <li><a href="/publications/autocratization-is-reversed/paper.pdf" target="_blank">Can democratic decline be reversed?</a><span>Novel data on 102 turnarounds since 1900</span></li>
+    <li><a href="/publications/from-aid-to-empowerment/paper.pdf" target="_blank">Does democracy aid strengthen civil society?</a><span>Aid data for 128 countries</span></li>
+    <li><a href="/publications/disinformation-and-regime-survival/paper.pdf" target="_blank">Does disinformation help governments survive?</a><span>148 countries, 2000&ndash;2022</span></li>
+    <li><a href="/publications/environmental-antecedents/paper.pdf" target="_blank">What makes public officials willing to innovate?</a><span>Survey of 403 officials in China</span></li>
+    <li><a href="/publications/partysystems-democraticpositions-regimechanges/paper.pdf" target="_blank">How democratic are party systems?</a><span>A new global index</span></li>
+  </ul>
+</section>
 
-    <p>My research has received support from the Research Grants Council of Hong Kong, the British Academy, the American Political Science Association, the Political Studies Association, and the Institute for Humane Studies.</p>
+<section class="advice">
+  <h2>Analysis and advice for organisations</h2>
+  <p>I advise organisations that need reliable evidence on politics. My work includes <a href="/consulting/#briefings">briefings on parliaments and elections</a>, <a href="/consulting/#pea">political economy analysis</a>, <a href="/consulting/#data">data and evidence reviews</a>, and <a href="/consulting/#workshops">workshops and talks</a>.</p>
+  <p>I have consulted for the Westminster Foundation for Democracy, Southeast Asian Parliamentarians Against Corruption (SEAPAC) and the Swedish Council for Higher Education.</p>
+</section>
 
-   <p>Previously, I was a Postdoctoral Research Fellow at the V-Dem Institute at the University of Gothenburg and continue to be affiliated with V-Dem as a Research Associate. I received my PhD in Government and Public Administration from the Chinese University of Hong Kong.</p>
+<section class="about">
+  <h2>About me</h2>
+  <p>I am a Lecturer (Assistant Professor) in Politics at the University of Liverpool and a Research Associate at the V&#8209;Dem Institute, home to one of the largest datasets on democracy, where I previously worked as a Postdoctoral Research Fellow. I received my PhD from the Chinese University of Hong Kong.</p>
+  <p>My research covers parliaments, political elites and public policy across the world, with regional expertise in China and Southeast Asia. My articles have appeared in the <em>British Journal of Political Science</em>, <em>The China Quarterly</em> and the <em>Journal of Peace Research</em>, among others.</p>
+  <p>My research has been covered by <a href="https://www.vox.com/politics/464459/trump-american-democracy-u-turns" target="_blank">Vox</a>, <a href="https://www.brookings.edu/articles/global-democracy-is-more-resilient-than-you-may-think/" target="_blank">Brookings</a> and <a href="https://www.lesoir.be/733201/article/2026-03-08/pourquoi-les-guerres-de-changement-de-regime-sont-rarement-fructueuses" target="_blank">Le Soir</a>.</p>
+  <ul class="about-links">
+    <li><a href="mailto:felix.wiebrecht@liverpool.ac.uk">Email</a></li>
+    <li><a href="https://www.linkedin.com/in/felixwiebrecht" target="_blank">LinkedIn</a></li>
+    <li><a href="https://bsky.app/profile/felixwiebrecht.bsky.social" target="_blank">Bluesky</a></li>
+    <li><a href="https://twitter.com/felixwiebrecht" target="_blank">Twitter / X</a></li>
+    <li><a href="https://scholar.google.com/citations?user=-fER2twAAAAJ&hl=en&oi=ao" target="_blank">Google Scholar</a></li>
+    <li><a href="https://orcid.org/0000-0002-9159-5024" target="_blank">ORCID</a></li>
+    <li><a href="/CV.pdf" target="_blank">CV</a></li>
+  </ul>
+</section>
 
-   <p>Alongside my academic research, I write for non-specialist audiences, with pieces published in outlets including <a href="https://www.eastasiaforum.org/2020/03/13/taiwans-minor-parties-a-force-to-be-reckoned-with/" target="_blank">East Asia Forum</a>, <a href="https://theloop.ecpr.eu/the-black-box-of-authoritarian-legislatures/" target="_blank">The Loop</a>, <a href="https://theconversation.com/daniel-ortega-of-nicaragua-plans-to-scrap-elections-what-that-says-about-todays-autocrats-288403" target="_blank">The Conversation</a>, and <a href="https://www.bpb.de/shop/zeitschriften/apuz/autoritarismus-2026/580689/perfekte-welle/" target="_blank">Aus Politik und Zeitgeschichte</a>, and an edited collection of policy briefs for the <a href="https://www.wfd.org/what-we-do/resources/understanding-authoritarian-ecosystem" target="_blank">Westminster Foundation for Democracy</a>. My research has also been covered by <a href="https://www.vox.com/politics/464459/trump-american-democracy-u-turns" target="_blank">Vox</a>, <a href="https://www.brookings.edu/articles/global-democracy-is-more-resilient-than-you-may-think/" target="_blank">Brookings</a>, and <a href="https://www.lesoir.be/733201/article/2026-03-08/pourquoi-les-guerres-de-changement-de-regime-sont-rarement-fructueuses" target="_blank">Le Soir</a>, among others. I also consult for governments and international organisations. For more information, see my <a href="/consulting">Consulting page</a>.</p>
-  </div>
-</div>
+<section class="writing">
+  <h2>Writing for a wider audience</h2>
+  <ul>
+    <li><a href="https://theconversation.com/daniel-ortega-of-nicaragua-plans-to-scrap-elections-what-that-says-about-todays-autocrats-288403" target="_blank">Daniel Ortega of Nicaragua plans to scrap elections</a><span>The Conversation, 2026</span></li>
+    <li><a href="/blog/who-sits-in-authoritarian-parliaments/">Who sits in authoritarian parliaments?</a><span>Blog, 2026</span></li>
+    <li><a href="https://www.wfd.org/what-we-do/resources/understanding-authoritarian-ecosystem" target="_blank">Understanding the authoritarian ecosystem</a><span>Westminster Foundation for Democracy, 2026</span></li>
+    <li><a href="https://www.bpb.de/shop/zeitschriften/apuz/autoritarismus-2026/580689/perfekte-welle/" target="_blank">Perfekte Welle? 25 Jahre weltweite Autokratisierung</a><span>Aus Politik und Zeitgeschichte, 2026 (in German)</span></li>
+  </ul>
+</section>
 
-<h2 class="section-title">News</h2>
+<h2 class="home-h2">News</h2>
 
 <ul class="news-list">
   {% for item in site.data.news limit: 5 %}

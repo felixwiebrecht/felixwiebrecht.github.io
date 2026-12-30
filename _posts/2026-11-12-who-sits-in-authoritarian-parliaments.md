@@ -5,6 +5,8 @@ description: "PEAR is a new dataset on more than 230,000 MPs in 133 authoritaria
 image: /assets/images/blog/pear-map.png
 ---
 
+*Update, December 2026. The [PEAR Data Explorer](/pear/) now uses version 2, which covers more than 275,000 MPs in 1,150 parliaments and 149 countries.*
+
 Russia holds parliamentary elections. So do Vietnam, Tanzania and most other autocracies. Their parliaments rarely bring down governments, but they still matter. Autocrats use them to give potential opponents a stake in the system, to keep rival factions of the elite in balance, and to stay informed about what is happening across the country. Who gets a seat, and who loses it, tells us a lot about how a regime holds on to power.
 
 Yet we know surprisingly little about the people who sit in these parliaments. Research on authoritarian elites has mostly looked at single countries, such as China or Russia, or at the very top of the regime, meaning leaders and their cabinets. Ordinary MPs have largely been missing from the picture.
